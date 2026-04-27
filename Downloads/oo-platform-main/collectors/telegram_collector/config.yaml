@@ -1,0 +1,13 @@
+sources:
+  - name: Al Jazeera Arabic Channel
+    channel_username: AjaNews
+  - name: العربية عاجل
+    channel_username: alarabiyaBr
+  - name: التلفزيون العربي - عاجل
+    channel_username: AlarabyTvBrk
+  - name: الحدث عاجل
+    channel_username: alhadath_brk
+  # - name: شبكة رصد
+  #   channel_username: RassdNewsN
+  # - name: AlJazeera Net | الجزيرة نت
+  #   channel_username: Ajarabicnet

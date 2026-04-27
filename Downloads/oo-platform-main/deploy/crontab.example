@@ -1,0 +1,9 @@
+# OO Platform cron jobs
+# Install with: crontab deploy/crontab.example
+# flock -n ensures a new run is skipped if the previous one is still going.
+
+# Collect new Telegram messages every minute (timeout kills after 3 minutes)
+* * * * * flock -n /tmp/oo-collect.lock timeout 180 bash -c 'cd /opt/oo-platform && env/bin/python -m services.telegram_collector' >> /opt/oo-platform/logs/collector-cron.log 2>&1
+
+# Sweep historical messages (uncomment and adjust schedule as needed)
+# 0 3 * * * flock -n /tmp/oo-sweep.lock bash -c 'cd /opt/oo-platform && env/bin/python -m services.telegram_sweep' >> /opt/oo-platform/logs/sweep-cron.log 2>&1

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OO — Live News Feed</title>
+    <link rel="icon" type="image/x-icon" href="/static/images/oo-logo.ico">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/feed.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="/" class="logo">OO</a>
+            <button class="nav-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="/feed" class="active">Live News Feed</a></li>
+                <li><a href="/search">Search</a></li>
+                <li><a href="/summary">AI Summary</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="feed-page">
+        <div class="container">
+            <header class="feed-header">
+                <h1>Live News Feed</h1>
+                <div class="feed-status" id="feed-status">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Connecting…</span>
+                </div>
+            </header>
+            <div class="filter-dropdown">
+                <button class="filter-toggle" id="filter-toggle">
+                    Sources <span class="filter-arrow">&#9662;</span>
+                </button>
+                <div class="filter-panel" id="filter-panel"></div>
+            </div>
+            <div class="feed-list" id="feed-list"></div>
+            <div class="feed-sentinel" id="feed-sentinel">
+                <div class="feed-loader" id="feed-loader"></div>
+            </div>
+            <div class="feed-empty" id="feed-empty">
+                <p>Waiting for news…</p>
+            </div>
+        </div>
+    </main>
+
+    <button class="scroll-top" id="scroll-top" aria-label="Scroll to top">&uarr;</button>
+
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/feed.js"></script>
+</body>
+</html>

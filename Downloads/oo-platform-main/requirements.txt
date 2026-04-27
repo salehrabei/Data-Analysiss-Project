@@ -1,0 +1,19 @@
+fastapi==0.135.1
+uvicorn[standard]==0.41.0
+gunicorn>=22.0.0
+pydantic==2.12.5
+pymongo==4.16.0
+chromadb==1.5.2
+Telethon==1.42.0
+python-dotenv==1.2.2
+PyYAML==6.0.3
+PyMuPDF==1.27.1
+requests==2.32.5
+openai-agents[litellm]
+aiogram>=3.26.0
+jinja2>=3.1.0
+redis[hiredis]>=5.0.0
+
+# === Dagster ===
+dagster==1.9.6
+dagster-webserver==1.9.6

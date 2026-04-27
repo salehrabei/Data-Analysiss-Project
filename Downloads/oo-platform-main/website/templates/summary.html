@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OO — AI Summary</title>
+    <link rel="icon" type="image/x-icon" href="/static/images/oo-logo.ico">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/summary.css">
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="/" class="logo">OO</a>
+            <button class="nav-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="/feed">Live News Feed</a></li>
+                <li><a href="/search">Search</a></li>
+                <li><a href="/summary" class="active">AI Summary</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="summary-page">
+        <div class="container">
+
+            <header class="summary-header">
+                <h1>AI Summary</h1>
+                <p class="summary-subtitle">Get an AI-generated summary of recent news. Pick a time window and optionally focus on a keyword.</p>
+            </header>
+
+            <div class="summary-controls">
+                <div class="control-group">
+                    <label class="control-label">Time window</label>
+                    <div class="preset-group" id="preset-group">
+                        <button class="preset-btn" data-hours="1">Last 1 hour</button>
+                        <button class="preset-btn active" data-hours="6">Last 6 hours</button>
+                        <button class="preset-btn" data-hours="24">Last 24 hours</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label class="control-label">Keyword (optional)</label>
+                    <input
+                        type="text"
+                        id="keyword-input"
+                        class="keyword-input"
+                        placeholder="e.g. الامارات, oil prices, technology …"
+                        autocomplete="off"
+                    >
+                </div>
+
+                <div class="control-group captcha-group">
+                    <div class="g-recaptcha" data-sitekey="{{ recaptcha_site_key }}"></div>
+                </div>
+
+                <button class="generate-btn" id="generate-btn">Generate Summary</button>
+            </div>
+
+            <div class="summary-status" id="summary-status" style="display:none;">
+                <div class="summary-loader"></div>
+                <span>Generating summary…</span>
+            </div>
+
+            <div class="summary-output" id="summary-output" style="display:none;">
+                <div class="output-header">
+                    <h2 class="output-title" id="output-title">Summary</h2>
+                </div>
+                <div class="output-body" id="output-body"></div>
+            </div>
+
+            <div class="summary-error" id="summary-error" style="display:none;">
+                <p id="error-text">An error occurred.</p>
+            </div>
+
+        </div>
+    </main>
+
+    <button class="scroll-top" id="scroll-top" aria-label="Scroll to top">&uarr;</button>
+
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/summary.js"></script>
+</body>
+</html>

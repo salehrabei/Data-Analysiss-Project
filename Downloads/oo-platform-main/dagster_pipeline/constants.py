@@ -1,0 +1,5 @@
+
+TELEGRAM_NEWS_COLLECTION = "telegram_news"
+
+
+UPSERT_KEY_FIELD = "id"

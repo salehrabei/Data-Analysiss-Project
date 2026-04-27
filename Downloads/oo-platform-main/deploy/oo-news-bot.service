@@ -1,0 +1,14 @@
+[Unit]
+Description=OO News Telegram Bot
+After=network.target mongod.service
+
+[Service]
+User=root
+WorkingDirectory=/opt/oo-platform
+EnvironmentFile=/opt/oo-platform/.env
+ExecStart=/opt/oo-platform/env/bin/python -m oo_agents.telegram_agent.main
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

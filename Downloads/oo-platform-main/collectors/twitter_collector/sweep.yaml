@@ -1,0 +1,5 @@
+twitter_accounts:
+  # List of Twitter accounts to collect data from
+  - user_name: "AJABreaking"
+  - user_name: "RassdNewsN"
+  - user_name: "AJArabic"

@@ -1,0 +1,5 @@
+embedding:
+  provider: huggingface
+  hf_provider: auto
+  model: Qwen/Qwen3-Embedding-8B
+  dimensions: 4096

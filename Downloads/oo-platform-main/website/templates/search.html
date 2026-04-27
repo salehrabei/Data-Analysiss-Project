@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OO — Search</title>
+    <link rel="icon" type="image/x-icon" href="/static/images/oo-logo.ico">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/search.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="/" class="logo">OO</a>
+            <button class="nav-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="/feed">Live News Feed</a></li>
+                <li><a href="/search" class="active">Search</a></li>
+                <li><a href="/summary">AI Summary</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="search-page">
+        <div class="container">
+
+            <header class="search-header">
+                <h1>Search</h1>
+            </header>
+
+            <div class="search-bar">
+                <input
+                    type="text"
+                    id="search-input"
+                    class="search-input"
+                    placeholder="Search news…"
+                    autocomplete="off"
+                    autofocus
+                >
+                <button class="search-btn" id="search-btn">Search</button>
+            </div>
+
+            <div class="search-controls">
+                <div class="control-group">
+                    <label class="control-label">Search type</label>
+                    <div class="pill-group" id="search-type-pills">
+                        <button class="pill" data-value="fuzzy">Fuzzy</button>
+                        <button class="pill active" data-value="both">Both</button>
+                        <button class="pill" data-value="semantic">Semantic</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label class="control-label">Time window</label>
+                    <div class="pill-group" id="time-type-pills">
+                        <button class="pill active" data-value="none">All time</button>
+                        <button class="pill" data-value="last_n_hours">Last N hours</button>
+                        <button class="pill" data-value="last_n_days">Last N days</button>
+                        <button class="pill" data-value="since">Since date</button>
+                    </div>
+                </div>
+
+                <div class="control-row" id="time-value-row" style="display:none;">
+                    <div class="control-group control-group-sm">
+                        <label class="control-label" id="time-value-label">Hours</label>
+                        <input type="number" id="time-value-input" class="control-input" value="24" min="1">
+                    </div>
+                    <div class="control-group control-group-sm" id="since-group" style="display:none;">
+                        <label class="control-label">Since</label>
+                        <input type="datetime-local" id="since-input" class="control-input">
+                    </div>
+                </div>
+
+                <div class="control-row">
+                    <div class="control-group control-group-sm">
+                        <label class="control-label">Max results</label>
+                        <input type="number" id="n-results" class="control-input" value="10" min="1" max="100">
+                    </div>
+                    <div class="control-group control-group-sm">
+                        <label class="control-label">Fuzzy tolerance</label>
+                        <div class="pill-group" id="edit-pills">
+                            <button class="pill" data-value="0">Exact</button>
+                            <button class="pill active" data-value="1">Normal</button>
+                            <button class="pill" data-value="2">Loose</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="search-status" id="search-status" style="display:none;">
+                <div class="search-loader"></div>
+                <span>Searching…</span>
+            </div>
+
+            <div class="results-section" id="fuzzy-section" style="display:none;">
+                <h2 class="results-title">Fuzzy Results <span class="results-count" id="fuzzy-count"></span></h2>
+                <div class="results-list" id="fuzzy-list"></div>
+            </div>
+
+            <div class="results-section" id="semantic-section" style="display:none;">
+                <h2 class="results-title">Semantic Results <span class="results-count" id="semantic-count"></span></h2>
+                <div class="results-list" id="semantic-list"></div>
+            </div>
+
+            <div class="search-empty" id="search-empty" style="display:none;">
+                <p>No results found.</p>
+            </div>
+
+        </div>
+    </main>
+
+    <button class="scroll-top" id="scroll-top" aria-label="Scroll to top">&uarr;</button>
+
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/search.js"></script>
+</body>
+</html>

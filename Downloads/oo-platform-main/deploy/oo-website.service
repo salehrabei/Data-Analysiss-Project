@@ -1,0 +1,17 @@
+[Unit]
+Description=OO Website
+After=network.target
+
+[Service]
+User=root
+WorkingDirectory=/opt/oo-platform
+EnvironmentFile=/opt/oo-platform/.env
+ExecStart=/opt/oo-platform/env/bin/gunicorn website.app:app \
+    -k uvicorn.workers.UvicornWorker \
+    --bind 127.0.0.1:8000 \
+    --workers 2
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
